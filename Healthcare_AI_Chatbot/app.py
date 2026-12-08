@@ -1,8 +1,19 @@
 
+import os
 import streamlit as st
 
-from rag_pipeline import create_vector_database, generate_answer
+st.set_page_config(
+    page_title="Healthcare AI Assistant",
+    page_icon="🏥",
+    layout="wide"
+)
 
+try:
+    os.environ["GOOGLE_API_KEY"] = st.secrets["GOOGLE_API_KEY"]
+except Exception:
+    pass
+
+from rag_pipeline import create_vector_database, generate_answer
 
 st.set_page_config(
     page_title="Healthcare AI Assistant",
