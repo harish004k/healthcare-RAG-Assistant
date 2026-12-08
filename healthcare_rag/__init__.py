@@ -1,1 +1,0 @@
-"""Healthcare document RAG application."""
