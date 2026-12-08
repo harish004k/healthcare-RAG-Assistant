@@ -5,7 +5,9 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 def load_and_split_pdfs(data_folder="data"):
-    pdf_files = list(Path(data_folder).glob("*.pdf"))
+    data_path = Path(__file__).resolve().parent / data_folder
+
+    pdf_files = list(data_path.glob("*.pdf"))
 
     if not pdf_files:
         raise FileNotFoundError("No PDF files found inside the data folder.")
