@@ -15,29 +15,29 @@ except Exception:
 
 from rag_pipeline import create_vector_database, generate_answer
 
-st.set_page_config(
-    page_title="Healthcare AI Assistant",
-    page_icon="🏥",
-    layout="wide"
-)
 
 st.markdown("""
 <style>
 
+/* Main application background */
 .stApp {
-    background: #f5f8fc;
+    background: var(--background-color);
+    color: var(--text-color);
 }
 
+/* Header */
 header[data-testid="stHeader"] {
     background: transparent;
 }
 
+/* Main content width */
 .block-container {
     max-width: 1050px;
     padding-top: 2rem;
     padding-bottom: 2rem;
 }
 
+/* Hero section */
 .hero {
     background: linear-gradient(120deg, #102c46, #176b78);
     padding: 35px;
@@ -57,22 +57,35 @@ header[data-testid="stHeader"] {
     font-size: 16px;
 }
 
-.stChatMessage {
-    background: white;
-    border: 1px solid #e4ebf2;
+/* Chat messages */
+[data-testid="stChatMessage"] {
+    background: var(--secondary-background-color);
+    color: var(--text-color);
+    border: 1px solid var(--secondary-background-color);
     border-radius: 14px;
     padding: 12px;
     margin-bottom: 12px;
 }
 
-.stChatInput textarea {
-    border-radius: 14px;
+/* Markdown text */
+.stMarkdown,
+.stMarkdown p,
+.stMarkdown li {
+    color: var(--text-color);
 }
 
+/* Chat input */
+[data-testid="stChatInput"] textarea {
+    color: var(--text-color);
+}
+
+/* Sidebar */
 section[data-testid="stSidebar"] {
-    background: #edf3f8;
+    background: var(--secondary-background-color);
+    color: var(--text-color);
 }
 
+/* Buttons */
 div.stButton > button {
     border-radius: 10px;
     border: 1px solid #176b78;
@@ -110,24 +123,13 @@ with st.sidebar:
     st.write("🔗 LangChain")
     st.write("🧠 ChromaDB")
     st.write("🤗 Hugging Face")
-    st.write("Gemini 3.5 LLM")
+    st.write("✨ Google Gemini")
 
     st.divider()
 
     if st.button("🗑️ Clear Chat", use_container_width=True):
         st.session_state.messages = []
         st.rerun()
-
-
-st.markdown("""
-<div class="hero">
-    <h1>🏥 Healthcare AI Assistant</h1>
-    <p>
-        Your intelligent assistant for healthcare insurance policies.
-        Ask questions and get answers from your policy documents.
-    </p>
-</div>
-""", unsafe_allow_html=True)
 
 
 if "messages" not in st.session_state:
