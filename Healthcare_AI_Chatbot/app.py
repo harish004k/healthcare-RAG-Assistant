@@ -99,7 +99,7 @@ with st.sidebar:
     st.write("🔗 LangChain")
     st.write("🧠 ChromaDB")
     st.write("🤗 Hugging Face")
-    st.write("🦙 Ollama Llama 3.2")
+    st.write("Gemini 3.5 LLM")
 
     st.divider()
 
