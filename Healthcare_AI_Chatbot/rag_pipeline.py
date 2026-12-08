@@ -3,8 +3,9 @@ from itertools import chain
 from pathlib import Path
 import hashlib
 
-from langchain_ollama import ChatOllama
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
+from dotenv import load_dotenv
 
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
@@ -66,10 +67,12 @@ def search_documents(question, vector_store):
 
     return results
 
-llm = ChatOllama(
-    model="llama3.2",
-    temperature=0
+load_dotenv()
+
+llm = ChatGoogleGenerativeAI(
+    model="gemini-3.5-flash-lite"
 )
+
 
 
 def generate_answer(question, vector_store):
@@ -110,7 +113,16 @@ def generate_answer(question, vector_store):
         "question": question
     })
     print("\nLlama 3.2 response received!")
-    return response.content
+    answer = response.content
+
+    if isinstance(answer, list):
+        answer = "\n".join(
+            item["text"]
+            for item in answer
+            if isinstance(item, dict) and item.get("type") == "text"
+    )
+
+    return answer
 
 if __name__ == "__main__":
 
